@@ -126,7 +126,7 @@ def mod_delay(D):
     GNDs = place(D, own, 'own', '0', '0', '1', (549, 432))
     D1 = place(D, PSU, 'psu1', 'D3', 'D1', 'A', (666, 378), sym_text='D1')
     C1 = place(D, PSU, 'psu1', 'C2', 'C1', '1', (666, 477), sym_text='C1')
-    set_val(C1, [('&amp;ASC470u"', '&amp;ASC10u"'), ('&amp;UNI470_uc100b5F', '&amp;UNI10_uc100b5F')])
+    set_val(C1, [('&amp;ASC470u"', '&amp;ASC1u"'), ('&amp;UNI470_uc100b5F', '&amp;UNI1_uc100b5F')])
     GNDb = place(D, own, 'own', '0', '0', '1', (666, 549))
     R8 = place(D, own, 'own', 'R1', 'R8', '1', (702, 477), sym_text='R8'); res_val(R8, '50k', '1M')
     GNDc = place(D, own, 'own', '0', '0', '1', (702, 549))
