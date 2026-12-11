@@ -148,3 +148,22 @@ if __name__ == '__main__':
         e, comps = validate(p, [S + 'ref/psu1.xml', S + 'ref/b6.xml'])
         print('==', p.split('/')[-1], 'components:', len(comps), sorted(comps))
         print('   ERRORS:' if e else '   OK', *e[:30], sep='\n   ')
+
+
+def check_portids(x):
+    errs = []
+    for m in re.finditer(r'<Item ID="(\d+)" Class="(CIIT(?!Pin)\w*SymbolComp)">', x):
+        sb = item(x, 'ID', m.group(1)); ci = attr(first_tag(sb), 'CiComponent')
+        cb = item(x, 'CiID', ci); name = html_un(attr(first_tag(cb), 'LocalName'))
+        mine = {}
+        for pid in re.findall(r'<Item CiID="(\d+)"/>', re.search(r'<Ports>(.*?)</Ports>', cb, re.S).group(1)):
+            mine[pid] = html_un(attr(first_tag(item(x, 'CiID', pid)), 'LocalName'))
+        for pm in re.finditer(r'<CIITPinSymbolComp [^>]*PinName="([^"]*)"[^>]*PortID="(\d+)"', sb):
+            if mine.get(pm.group(2)) != html_un(pm.group(1)):
+                errs.append('PortID wrong %s.%s -> %s' % (name, html_un(pm.group(1)), pm.group(2)))
+    return errs
+
+
+if __name__ == '__main__':
+    e = check_portids(open(sys.argv[1]).read())
+    print('   PortID check:', 'OK' if not e else e[:10])

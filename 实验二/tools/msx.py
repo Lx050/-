@@ -82,7 +82,7 @@ def new_guid():
 
 class IdAlloc:
     ATTRS = ('ID', 'CiID', 'Component', 'Model', 'SymCompID', 'CiComponent', 'Connect1', 'Connect2',
-             'Node', 'NodeText', 'Circuit', 'Scope')
+             'Node', 'NodeText', 'Circuit', 'Scope', 'PortID')
 
     def __init__(self, *texts):
         used = set()
