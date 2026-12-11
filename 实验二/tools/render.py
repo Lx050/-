@@ -15,5 +15,5 @@ for m in re.finditer(r'<CIITLinkComp\b[^>]*>\s*<Points>(.*?)</Points>',x,re.S):
     els.append('<polyline points="%s" fill="none" stroke="#d00" stroke-width="1.2"/>'%' '.join('%s,%s'%p for p in pts))
 for m in re.finditer(r'<CODPinComp\b[^>]*Mobility="0"[^>]*>',m and x):
     els.append('<circle cx="%s" cy="%s" r="3" fill="#000"/>'%(attr(m.group(0),'CenterX'),attr(m.group(0),'CenterY')))
-svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 80 560 760" width="1120" height="1520"><rect x="-110" y="80" width="560" height="760" fill="white"/>%s</svg>'%''.join(els)
+svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 1100 790" width="1650" height="1185"><rect x="-20" y="-20" width="1100" height="790" fill="#ddd"/><rect x="0" y="0" width="1052" height="744" fill="white" stroke="#000"/><rect x="27" y="27" width="998" height="690" fill="none" stroke="#999" stroke-dasharray="4"/>%s</svg>'%''.join(els)
 open(out,'w').write(svg)
